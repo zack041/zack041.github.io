@@ -142,7 +142,7 @@ We ablate each component on the GitLab subset (520 train / 200 eval tasks), keep
 | GEPA                         | 82.8        |
 | Task curation only           | 84.2        |
 | Prior success retrieval only | 84.7        |
-| **GEPA-Curator**      | **88.6**    |
+| **GEPA-Curator**             | **88.6**    |
 
 </div>
 
