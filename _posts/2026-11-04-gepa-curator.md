@@ -73,31 +73,6 @@ The default under uncertainty is to **run**, not skip: a rollout has information
 
 A standard Reflector sees only the failed trajectory and its evaluation, and has to diagnose the failure from that alone. GEPA-Curator gives it something better: a **trusted past success on the same task**. The Curator selects the most reliable successful trajectory from the task history, favoring consistent evaluation evidence and avoiding ambiguous successes. This successful trajectory is provided to the reflector along with the rollout trajectory upon failure. With a failed and a successful trajectory side by side, the Reflector can perform a kind of contrastive diagnosis, asking what did the agent do differently when it worked?
 
-### Try it on an existing GEPA run
-
-The integration exposes the Curator as a batch sampler. Pass it to `gepa.optimize` alongside your existing adapter, datasets, and evaluation budget. Here, `reflection_lm` is a callable that takes a prompt and returns text. The selector follows the latest accepted prompt, as in the paper’s greedy search.
-
-```python
-import gepa
-
-from gepa.strategies.task_curator import TaskCuratorSampler
-
-
-class LatestAccepted:
-    def select_candidate_idx(self, state):
-        return len(state.program_candidates) - 1
-
-
-result = gepa.optimize(
-    seed_candidate=seed_candidate, trainset=trainset, valset=valset,
-    adapter=adapter, reflection_lm=reflection_lm, max_metric_calls=max_metric_calls,
-    batch_sampler=TaskCuratorSampler(lm=reflection_lm, minibatch_size=16),
-    candidate_selection_strategy=LatestAccepted(),
-)
-```
-
-Set the minibatch size on the sampler itself. By default, the Curator keeps the three most recent execution units in detail and can give the Reflector a retained success when the same task later fails.
-
 ## Results
 
 We use gpt-oss-120b as the actor and evaluate two optimizer models, Gemini 3.1 Pro and Claude Opus 5, which drive all optimizer-side agents (Reflector and Curator) in a run. GEPA-Curator builds on a simplified, greedy variant of GEPA that keeps a single lineage instead of a Pareto pool. All numbers are held-out test success rates averaged over 5 runs.
@@ -149,9 +124,9 @@ To check that curation isn't only useful on noisy web tasks, we also evaluate on
 
 _Held-out success rates (%). The average gives equal weight to the four test settings, counting AppWorld Test-N and Test-C separately._
 
-With Gemini 3.1 Pro, GEPA-Curator beats both baselines on all four test sets, averaging +14.3 points over GEPA and +5.0 over ACE. With Claude Opus 5, it gains +15.9 on AppWorld Test-N and +13.9 on Test-C over GEPA, and ties GEPA on τ-bench, averaging +8.1 over GEPA and +12.6 over ACE.
+With Gemini 3.1 Pro, GEPA-Curator beats both baselines on all four test sets, averaging +14.3% over GEPA and +5.0 over ACE. With Claude Opus 5, it gains +15.9 on AppWorld Test-N and +13.9 on Test-C over GEPA, and ties GEPA on τ-bench, averaging +8.1 over GEPA and +12.6 over ACE.
 
-**Key result:** Task curation and prior success retrieval are general tools, not a patch for one noisy benchmark. Gains reach 20.7 points over GEPA and 21.2 points over ACE.
+**Key result:** Task curation and prior success retrieval are general tools, not a patch for one noisy benchmark. Gains reach 20.7% over GEPA and 21.2% over ACE.
 
 ## Why Does Curation Work?
 
@@ -167,11 +142,11 @@ We ablate each component on the GitLab subset (520 train / 200 eval tasks), keep
 | GEPA                         | 82.8        |
 | Task curation only           | 84.2        |
 | Prior success retrieval only | 84.7        |
-| **GEPA-Curator (full)**      | **88.6**    |
+| **GEPA-Curator**      | **88.6**    |
 
 </div>
 
-Each component alone improves upon GEPA by about 2 points, but together they add nearly 6 points—about 61% more than GEPA’s improvement over the seed prompt. This fits the intuition: **task curation decides which failures the Reflector sees, and success retrieval improves how it reasons about them.**
+Each component alone improves upon GEPA by about 2%, but together they add nearly 6%, about 61% more than GEPA’s improvement over the seed prompt. This fits the intuition: **task curation decides which failures the Reflector sees, and success retrieval improves how it reasons about them.**
 
 ### Success/failure counts alone aren't enough
 
@@ -222,7 +197,7 @@ Its cost, including rollouts, reflection, and curation, compares as follows:
 
 </div>
 
-**Key result:** For a **1.31×** increase in optimization cost, GEPA-Curator gains +3.6 points over GEPA on WebArena and +18.5 points on the other agentic benchmarks. It is **4.42× cheaper than ACE** while scoring 9.2 points higher. Our actor (gpt-oss-120b) is cheap, so curation overhead is a relatively large share of the bill here; with a more expensive actor, the cost ratio to GEPA would shrink considerably.
+**Key result:** For a **1.31×** increase in optimization cost, GEPA-Curator gains +3.6% over GEPA on WebArena and +18.5% on the other agentic benchmarks. It is **4.42× cheaper than ACE** while scoring 9.2% higher. Our actor (gpt-oss-120b) is cheap, so curation overhead is a relatively large share of the bill here; with a more expensive actor, the cost ratio to GEPA would shrink considerably.
 
 <a id="cost-matched"></a>
 
@@ -230,7 +205,7 @@ Its cost, including rollouts, reflection, and curation, compares as follows:
 
 The comparison above matches the number of rollouts, so GEPA-Curator ends up spending more than GEPA. To check that its gains are not simply the result of a larger budget, we also run a **cost-matched** comparison, where both methods get the same total spend across actor rollouts, reflection, and curation.
 
-We stop GEPA-Curator before its cumulative cost exceeds GEPA's, and report the validated checkpoint with the highest validation score at that point. All runs use Gemini 3.1 Pro as the optimizer model, and GEPA-Curator runs with the efficiency optimization enabled. On τ-bench, GEPA-Curator validates every 12 iterations, so that a validated checkpoint exists before the run hits GEPA's budget.
+We stop GEPA-Curator before its cumulative cost exceeds GEPA's, and report the validated checkpoint with the highest validation score at that point. All runs use Gemini 3.1 Pro as the optimizer model. On τ-bench, GEPA-Curator validates every 12 iterations, so that a validated checkpoint exists before the run hits GEPA's budget.
 
 <div class="table-responsive" markdown="1">
 
@@ -249,7 +224,7 @@ We stop GEPA-Curator before its cumulative cost exceeds GEPA's, and report the v
 
 _Held-out test success rates (%) and total optimization cost under a matched budget. AppWorld cost is shared across its two test splits._
 
-At a slightly lower total cost on every benchmark, GEPA-Curator improves over GEPA on seven of the eight settings. Averaged over all eight settings, GEPA-Curator gains **+10.1 points** over GEPA (77.4 vs. 67.3).
+At a slightly lower total cost on every benchmark, GEPA-Curator improves over GEPA on seven of the eight settings. Averaged over all eight settings, GEPA-Curator gains **+10.1%** over GEPA (77.4 vs. 67.3).
 
 <a id="meta-harness"></a>
 
