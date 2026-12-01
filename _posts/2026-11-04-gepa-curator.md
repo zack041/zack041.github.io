@@ -88,11 +88,11 @@ We evaluate on four GoBrowse websites in WebArena (GitLab, Shopping, Shopping Ad
 | Optimizer model | Method           |   GitLab | Shopping | Shopping Admin |   Reddit |  Overall |
 | --------------- | ---------------- | -------: | -------: | -------------: | -------: | -------: |
 | Gemini 3.1 Pro  | Seed             |     78.2 |     73.5 |           65.2 |     72.6 |     72.4 |
-| Gemini 3.1 Pro  | GEPA             |     82.1 |     83.8 |           71.5 |     77.6 |     78.7 |
-| Gemini 3.1 Pro  | **GEPA-Curator** | **84.6** | **85.8** |       **73.1** | **85.0** | **82.1** |
+|                 | GEPA             |     82.1 |     83.8 |           71.5 |     77.6 |     78.7 |
+|                 | **GEPA-Curator** | **84.6** | **85.8** |       **73.1** | **85.0** | **82.1** |
 | Claude Opus 5   | Seed             |     79.6 |     73.9 |           67.7 |     71.3 |     73.1 |
-| Claude Opus 5   | GEPA             |     82.5 |     80.5 |           72.9 |     81.9 |     79.5 |
-| Claude Opus 5   | **GEPA-Curator** | **83.1** | **86.5** |       **80.3** | **88.2** | **84.5** |
+|                 | GEPA             |     82.5 |     80.5 |           72.9 |     81.9 |     79.5 |
+|                 | **GEPA-Curator** | **83.1** | **86.5** |       **80.3** | **88.2** | **84.5** |
 
 </div>
 
@@ -114,11 +114,11 @@ To check that curation isn't only useful on noisy web tasks, we also evaluate on
 | --------------- | ---------------- | -------: | --------------: | --------------: | -------: | -------: |
 | –               | Seed             |     66.9 |             8.9 |             5.6 |     52.0 |     33.4 |
 | Gemini 3.1 Pro  | GEPA             |     82.4 |            38.0 |            27.8 |     75.4 |     55.9 |
-| Gemini 3.1 Pro  | ACE              |     90.1 |            55.7 |            34.5 |     80.6 |     65.2 |
-| Gemini 3.1 Pro  | **GEPA-Curator** | **91.8** |        **58.7** |        **46.2** | **84.0** | **70.2** |
+|                 | ACE              |     90.1 |            55.7 |            34.5 |     80.6 |     65.2 |
+|                 | **GEPA-Curator** | **91.8** |        **58.7** |        **46.2** | **84.0** | **70.2** |
 | Claude Opus 5   | GEPA             |     95.8 |            52.9 |            32.5 | **82.9** |     66.0 |
-| Claude Opus 5   | ACE              |     89.7 |            61.2 |            33.4 |     61.7 |     61.5 |
-| Claude Opus 5   | **GEPA-Curator** | **98.4** |        **68.8** |        **46.4** | **82.9** | **74.1** |
+|                 | ACE              |     89.7 |            61.2 |            33.4 |     61.7 |     61.5 |
+|                 | **GEPA-Curator** | **98.4** |        **68.8** |        **46.4** | **82.9** | **74.1** |
 
 </div>
 
@@ -209,16 +209,16 @@ We stop GEPA-Curator before its cumulative cost exceeds GEPA's, and report the v
 
 <div class="table-responsive" markdown="1">
 
-| Benchmark                | <span style="white-space: nowrap">GEPA score (%)</span> | <span style="white-space: nowrap">GEPA-Curator score (%)</span> | <span style="white-space: nowrap">Cost (&#36;)</span> |
-| ------------------------ | ------------------------------------------------------: | --------------------------------------------------------------: | ----------------------------------------------------: |
-| WebArena: GitLab         |                                                    82.1 |                                                        **87.3** |                                                144.01 |
-| WebArena: Shopping       |                                                    83.8 |                                                        **86.0** |                                                156.10 |
-| WebArena: Shopping Admin |                                                **71.5** |                                                            70.7 |                                                152.05 |
-| WebArena: Reddit         |                                                    77.6 |                                                        **85.8** |                                                141.89 |
-| ALFWorld                 |                                                    82.4 |                                                        **94.3** |                                                 55.66 |
-| AppWorld Test-N          |                                                    38.0 |                                                        **65.5** |                                                 61.78 |
-| AppWorld Test-C          |                                                    27.8 |                                                        **51.8** |                                                 61.78 |
-| τ-bench                  |                                                    75.4 |                                                        **77.7** |                                                 15.21 |
+| Benchmark       | <span style="white-space: nowrap">GEPA score (%)</span> | <span style="white-space: nowrap">GEPA-Curator score (%)</span> | <span style="white-space: nowrap">Cost (&#36;)</span> |
+| --------------- | ------------------------------------------------------: | --------------------------------------------------------------: | ----------------------------------------------------: |
+| GitLab          |                                                    82.1 |                                                        **87.3** |                                                144.01 |
+| Shopping        |                                                    83.8 |                                                        **86.0** |                                                156.10 |
+| Shopping Admin  |                                                **71.5** |                                                            70.7 |                                                152.05 |
+| Reddit          |                                                    77.6 |                                                        **85.8** |                                                141.89 |
+| ALFWorld        |                                                    82.4 |                                                        **94.3** |                                                 55.66 |
+| AppWorld Test-N |                                                    38.0 |                                                        **65.5** |                                                 61.78 |
+| AppWorld Test-C |                                                    27.8 |                                                        **51.8** |                                                 61.78 |
+| τ-bench         |                                                    75.4 |                                                        **77.7** |                                                 15.21 |
 
 </div>
 
